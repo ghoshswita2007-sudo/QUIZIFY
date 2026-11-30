@@ -1,13 +1,32 @@
-import os, json, random, sqlite3
+import os
+import json
+import random
+import sqlite3
 from datetime import datetime, timedelta
 from flask import Flask, render_template, request, jsonify, redirect, url_for, session
 from dotenv import load_dotenv
 
 load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "change-this-secret-key")
+
+# Load secret key securely from environment variables
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("FLASK_SECRET_KEY is not configured!")
+
+# OpenAI configuration
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL")
+
+# Database configuration
 DB_PATH = os.path.join(os.path.dirname(__file__), "quizify.db")
-QUIZ_SESSIONS = {}  # Local-development session store; use Redis/database for production.
+
+# Local-development session store
+# Replace with Redis or database-backed sessions for production
+QUIZ_SESSIONS = {}
+  # Local-development session store; use Redis/database for production.
 
 COURSES = ["B.Tech", "M.Tech", "BBA", "MBA", "BA", "MA", "B.Com", "M.Com", "IT"]
 DIFFICULTIES = ["Easy", "Medium", "Hard"]
