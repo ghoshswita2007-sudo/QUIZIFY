@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUIZIFY — Learn. Practice. Improve.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">Q</span> QUIZIFY<span class="brand-dot">.</span></a>
+  <nav><button class="nav-link active" data-view="home">Overview</button><button class="nav-link" data-view="dashboard">Dashboard</button><button class="nav-link" data-view="materials">Study materials</button></nav>
+  <div class="top-right"><span class="status-dot"></span><span>LEARNING SPACE</span></div>
+</header>
+<main class="shell">
+  <section id="home-view" class="view active-view">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL LEARNING COMPANION</div>
+        <h1>Learn smarter.<br><span>Score higher.</span></h1>
+        <p class="hero-sub">A little practice every day can lead to extraordinary progress. Challenge yourself, discover your strengths and keep growing.</p>
+        <div class="hero-pills"><span>✦ AI-powered practice</span><span>◷ 15-sec questions</span><span>↗ Weekly insights</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-core"><div class="core-icon">✦</div><strong>LEVEL UP</strong><small>YOUR KNOWLEDGE</small></div>
+        <div class="float-card float-top"><span class="float-icon">⚡</span><div><b>Stay curious</b><small>One question at a time</small></div></div>
+        <div class="float-card float-bottom"><span class="float-icon purple">✧</span><div><b>Track progress</b><small>Celebrate every win</small></div></div>
+      </div>
+    </div>
+
+    <div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>Set up your challenge</h2></div><span class="step-label">01 <i>—</i> 03</span></div>
+    <div class="setup-grid">
+      <div class="panel setup-panel">
+        <div class="panel-title"><span class="number">01</span><div><h3>Who's learning today?</h3><p>Let's make this journey yours.</p></div></div>
+        <label class="field-label" for="student">YOUR NAME</label>
+        <input id="student" class="text-input" placeholder="Enter your name" maxlength="50">
+        <div class="panel-title second"><span class="number">02</span><div><h3>Choose your programme</h3><p>Select your area of study.</p></div></div>
+        <div class="select-wrap"><select id="course" class="text-input"><option value="">Select your course</option>{% for course in courses %}<option>{{ course }}</option>{% endfor %}</select><span>⌄</span></div>
+        <div class="panel-title second"><span class="number">03</span><div><h3>Pick your difficulty</h3><p>Every level is a new opportunity.</p></div></div>
+        <div class="difficulty-grid">
+          <button class="difficulty selected" data-level="Easy"><span class="diff-symbol easy-symbol">✧</span><b>Easy</b><small>Build your base</small></button>
+          <button class="difficulty" data-level="Medium"><span class="diff-symbol medium-symbol">◈</span><b>Medium</b><small>Test your skills</small></button>
+          <button class="difficulty" data-level="Hard"><span class="diff-symbol hard-symbol">⚡</span><b>Hard</b><small>Push your limits</small></button>
+        </div>
+        <button id="start-btn" class="primary-btn">Start your quiz <span>↗</span></button>
+        <p class="micro-note">10 QUESTIONS <i>·</i> 15 SECONDS EACH <i>·</i> INSTANT FEEDBACK</p>
+      </div>
+      <aside class="side-panel">
+        <div class="side-top"><span class="sparkle">✦</span><span class="side-tag">THE QUIZIFY METHOD</span></div>
+        <h3>Progress is built<br>one answer at a time.</h3>
+        <p>Practice with purpose. Learn from every attempt. Watch your confidence grow.</p>
+        <div class="mini-stat"><div class="mini-icon">◷</div><div><b>15 seconds</b><small>Stay sharp with timed questions</small></div></div>
+        <div class="mini-stat"><div class="mini-icon">◎</div><div><b>Smart feedback</b><small>Know what to focus on next</small></div></div>
+        <div class="mini-stat"><div class="mini-icon">♛</div><div><b>Weekly progress</b><small>See how far you've come</small></div></div>
+        <div class="side-footer">YOUR POTENTIAL HAS NO LIMITS <span>✦</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="quiz-view" class="view">
+    <div class="quiz-head"><button id="exit-quiz" class="ghost-btn">← Exit quiz</button><div class="quiz-meta"><span id="quiz-course">B.Tech</span><span class="meta-dot"></span><span id="quiz-level">EASY</span></div></div>
+    <div class="quiz-progress-row"><span id="question-count">QUESTION 01 / 10</span><span id="progress-percent">10% COMPLETE</span></div>
+    <div class="progress-track"><div id="progress-fill"></div></div>
+    <div class="quiz-layout">
+      <div class="question-panel panel"><div class="question-top"><span class="question-chip">KNOWLEDGE CHECK</span><div class="timer" id="timer"><span>◷</span><b id="time-left">15</b><small>SEC</small></div></div>
+        <div class="question-topic" id="question-topic">GENERAL KNOWLEDGE</div><h2 id="question-text">Your question will appear here.</h2>
+        <div id="options" class="options"></div>
+        <div class="question-footer"><span>Choose the best answer</span><span>QUIZIFY <b>✦</b></span></div>
+      </div>
+      <aside class="quiz-aside panel"><div class="aside-orb">✦</div><h3>Stay focused.</h3><p>Trust what you know. Read carefully and make every second count.</p><div class="aside-divider"></div><div class="aside-progress"><span>YOUR PROGRESS</span><b id="aside-number">01 / 10</b></div><div class="little-dots" id="little-dots"></div><small class="aside-bottom">YOU'VE GOT THIS ✧</small></aside>
+    </div>
+  </section>
+
+  <section id="result-view" class="view">
+    <div class="result-wrap panel"><div class="result-kicker">YOUR QUIZ SUMMARY</div><div id="result-medal" class="result-medal">✦</div><h1 id="result-title">Well done!</h1><p id="result-feedback" class="result-feedback"></p>
+      <div class="score-ring" id="score-ring"><div><strong id="score-value">0/10</strong><small>YOUR SCORE</small></div></div>
+      <div class="result-stats"><div><b id="percentage">0%</b><small>ACCURACY</small></div><div><b id="correct-count">0</b><small>CORRECT</small></div><div><b id="wrong-count">0</b><small>TO REVIEW</small></div></div>
+      <div id="perfect-banner" class="perfect-banner hidden">🏆 PERFECT SCORE! You've earned the Quizify Excellence Badge.</div>
+      <div class="improvement-box"><div class="improve-title">✧ YOUR NEXT GROWTH AREAS</div><div id="weak-topics"></div></div>
+      <div class="explanation-list"><h3>Answer explanations</h3><div id="explanations"></div></div>
+      <div class="result-actions"><button id="retry-btn" class="primary-btn">Try another quiz <span>↗</span></button><button class="secondary-btn" data-view="dashboard">View dashboard</button></div>
+    </div>
+  </section>
+
+  <section id="dashboard-view" class="view">
+    <div class="section-heading"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>Performance dashboard</h2><p class="muted">A clear picture of your consistency and progress.</p></div><span class="dashboard-date" id="dashboard-date"></span></div>
+    <div class="stats-grid"><div class="stat-card"><span class="stat-label">TOTAL ATTEMPTS</span><b id="total-attempts">0</b><small>Keep showing up</small></div><div class="stat-card"><span class="stat-label">AVERAGE SCORE</span><b id="average-score">0%</b><small>Across all attempts</small></div><div class="stat-card"><span class="stat-label">PERSONAL BEST</span><b id="best-score">0%</b><small>Your highest accuracy</small></div></div>
+    <div class="panel chart-panel"><div class="chart-heading"><div><h3>Your weekly activity</h3><p>Average daily score over the last 7 days</p></div><span class="chart-key"><i></i> DAILY ACCURACY</span></div><div id="weekly-chart" class="weekly-chart"></div></div>
+    <div class="panel history-panel"><div class="chart-heading"><div><h3>Recent attempts</h3><p>Your latest quiz sessions</p></div></div><div id="recent-results" class="recent-results"></div></div>
+  </section>
+
+  <section id="materials-view" class="view">
+    <div class="section-heading"><div><div class="eyebrow">LEARN BEYOND THE QUIZ</div><h2>Your study library</h2><p class="muted">Useful resources to strengthen the concepts behind each question.</p></div></div>
+    <div class="materials-grid" id="materials-grid"></div>
+    <div class="materials-note">✦ <span>Tip: After every quiz, revisit the topics you found challenging. Consistent revision is more powerful than last-minute memorisation.</span></div>
+  </section>
+</main>
+<footer><span class="brand small-brand"><span class="brand-mark">Q</span> QUIZIFY<span class="brand-dot">.</span></span><span>BUILT FOR CURIOUS MINDS <b>✦</b></span><span>LEARN · PRACTICE · IMPROVE</span></footer>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
