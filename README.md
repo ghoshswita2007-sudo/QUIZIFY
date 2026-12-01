@@ -1,4 +1,13 @@
 # QUIZIFY — AI-powered Quiz Application
+## 🚀 Live Demo
+
+Try QUIZIFY here:
+
+**[Click here to use QUIZIFY](https://quizify-1-kf7t.onrender.com)**
+
+## 💻 Source Code
+
+[View QUIZIFY on GitHub](https://github.com/ghoshswita2007-sudo/QUIZIFY)
 
 A Flask-based quiz application with a modern responsive interface, timed quizzes, performance feedback, study materials and weekly analytics.
 

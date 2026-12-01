@@ -5,3 +5,18 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
